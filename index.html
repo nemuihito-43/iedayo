@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Browser PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2196f3" />
+  <style>
+    :root { --bg:#f7f7f7; --fg:#222; --muted:#666; --accent:#2196f3; }
+    *{ box-sizing: border-box; }
+    body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans JP', sans-serif; background:var(--bg); color:var(--fg); }
+    header{ display:flex; gap:.5rem; padding:.6rem; background:white; border-bottom:1px solid #e6e6e6; position:sticky; top:0; z-index:10; }
+    header input[type="text"]{ flex:1; padding:.6rem .75rem; border:1px solid #ddd; border-radius:10px; }
+    header select, header button{ padding:.55rem .75rem; border:1px solid #ddd; background:white; border-radius:10px; cursor:pointer; }
+    header button.primary{ background:var(--accent); color:white; border-color:var(--accent); }
+    main{ padding: .8rem; max-width: 980px; margin: 0 auto; }
+    .hint{ color: var(--muted); font-size:.9rem; margin:.3rem 0 1rem; }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:.75rem; }
+    .card{ background:white; border-radius:14px; padding:12px; border:1px solid #eee; box-shadow: 0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; gap:.5rem; }
+    .card h3{ margin:0; font-size:1rem; }
+    .card .url{ color:var(--muted); font-size:.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .row{ display:flex; gap:.5rem; }
+    .row input{ flex:1; padding:.5rem .6rem; border:1px solid #ddd; border-radius:10px; }
+    .actions{ display:flex; gap:.5rem; }
+    .pill{ font-size:.8rem; padding:.2rem .5rem; border-radius:999px; background:#eef5ff; color:#0b57d0; display:inline-block; }
+    footer{ text-align:center; color:#999; padding:2rem 0; font-size:.85rem; }
+    .kicker{ display:flex; align-items:center; gap:.5rem; margin:.4rem 0 1rem; }
+    .kicker .pill{ background:#f0f0f0; color:#333; }
+  </style>
+</head>
+<body>
+  <header>
+    <select id="engine">
+      <option value="google">Google</option>
+      <option value="bing">Bing</option>
+      <option value="brave">Brave</option>
+      <option value="duck">DuckDuckGo</option>
+      <option value="youtube">YouTube</option>
+    </select>
+    <input id="query" type="text" placeholder="検索ワード or URL を入力" />
+    <button id="open" class="primary">開く / 検索</button>
+    <button id="installBtn" title="アプリとしてインストール">＋インストール</button>
+  </header>
+
+  <main>
+    <div class="kicker">
+      <span class="pill">注意</span>
+      多くのWebサイトはセキュリティ上、他サイト内の <code>&lt;iframe&gt;</code> での表示を禁止しています。
+      このPWAは「内蔵ブラウズ」ではなく、検索結果やURLを <strong>新しいタブ</strong> で開きます。
+    </div>
+
+    <p class="hint">下の「ショートカット」はローカルに保存されます（同期なし）。よく使うサイトを登録して、すぐ開けます。</p>
+
+    <section class="card">
+      <h3>ショートカットを追加</h3>
+      <div class="row">
+        <input id="sc-title" placeholder="名前（例：YouTube）" />
+        <input id="sc-url" placeholder="URL（https:// から）" />
+      </div>
+      <div class="actions">
+        <button id="addShortcut" class="primary">追加</button>
+        <button id="clearShortcuts">全削除</button>
+      </div>
+    </section>
+
+    <div id="shortcuts" class="grid" aria-live="polite"></div>
+
+    <footer>Mini Browser PWA — made for ChromeOS install via URL</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
